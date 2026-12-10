@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b111b">
+  <meta name="description" content="SECOND BRAIN — simpan semua ingatan dan pengetahuan Anda di satu tempat.">
+  <title>SECOND BRAIN</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <section id="gate" class="gate-screen">
+      <div class="brand-mark"><img class="brand-logo" src="icons/brain-logo.png" alt="Logo teknologi otak SECOND BRAIN"></div>
+      <h1>SECOND <span>BRAIN</span></h1>
+      <p class="muted" id="gate-subtitle">Otak kedua Anda</p>
+      <form id="pin-form" class="pin-panel">
+        <h2 id="pin-heading">Buat PIN 6 digit</h2>
+        <p id="pin-help" class="muted small">PIN digunakan untuk membuka aplikasi di perangkat ini.</p>
+        <input id="pin-input" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="••••••" aria-label="PIN 6 digit" required>
+        <button class="primary-btn full" type="submit" id="pin-submit">Lanjutkan</button>
+        <p id="pin-error" class="error" role="alert"></p>
+      </form>
+      <p class="tiny muted">Data disimpan di perangkat ini.</p>
+    </section>
+
+    <section id="splash" class="splash hidden">
+      <div class="brand-mark large"><img class="brand-logo" src="icons/brain-logo.png" alt="Logo teknologi otak SECOND BRAIN"></div>
+      <h1>SECOND <span>BRAIN</span></h1>
+    </section>
+
+    <section id="main-app" class="hidden">
+      <header class="topbar">
+        <div class="brand-small"><span class="mini-brain"><img src="icons/brain-logo.png" alt=""></span><div><strong>SECOND BRAIN</strong><small>Otak kedua Anda</small></div></div>
+        <button id="settings-open" class="icon-btn" aria-label="Pengaturan" title="Pengaturan">⚙</button>
+      </header>
+
+      <section class="welcome">
+        <p class="eyebrow">RUANG INGATAN PRIBADI</p>
+        <h2>Simpan sekarang.<br><span>Temukan kapan saja.</span></h2>
+        <div class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="Cari catatan, resep, foto, link..." aria-label="Cari semua koleksi"></div>
+      </section>
+
+      <section class="quick-section">
+        <div class="section-heading"><h3>Simpan sesuatu</h3><span class="muted small">Pilih jenis informasi</span></div>
+        <div id="category-grid" class="category-grid"></div>
+      </section>
+
+      <section class="recent-section">
+        <div class="section-heading"><h3 id="list-heading">Terakhir disimpan</h3><button id="show-all" class="text-btn">Lihat semua</button></div>
+        <div id="items-list" class="items-list"></div>
+        <div id="empty-state" class="empty-state"><div class="empty-icon">✧</div><strong>Belum ada yang disimpan</strong><p>Tekan salah satu ikon di atas untuk mulai mengisi SECOND BRAIN Anda.</p></div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Navigasi utama">
+        <button class="nav-btn active" data-tab="home"><span>⌂</span><small>Beranda</small></button>
+        <button class="nav-btn" data-tab="search"><span>⌕</span><small>Cari</small></button>
+        <button class="nav-btn add-nav" data-tab="add"><span>＋</span><small>Tambah</small></button>
+        <button class="nav-btn" data-tab="collection"><span>▦</span><small>Koleksi</small></button>
+        <button class="nav-btn" data-tab="settings"><span>⚙</span><small>Pengaturan</small></button>
+      </nav>
+    </section>
+  </main>
+
+  <dialog id="item-dialog" class="app-dialog">
+    <form id="item-form" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">SIMPAN INFORMASI</p><h2 id="form-title">Catatan baru</h2></div><button type="button" class="close-btn" data-close="item-dialog">×</button></div>
+      <input type="hidden" id="item-id">
+      <input type="hidden" id="item-category">
+      <label class="field-label" for="item-name">Judul <span class="muted">(opsional)</span></label>
+      <input id="item-name" class="field" maxlength="120" placeholder="Beri judul agar mudah ditemukan">
+      <div id="generic-content">
+        <label class="field-label" for="item-content">Catatan / keterangan</label>
+        <textarea id="item-content" class="field textarea" rows="5" placeholder="Tuliskan atau tempel informasi di sini..."></textarea>
+      </div>
+      <div id="recipe-fields" class="hidden">
+        <label class="field-label" for="recipe-ingredients">Bahan-bahan</label>
+        <textarea id="recipe-ingredients" class="field textarea" rows="3" placeholder="Contoh: 2 butir telur, 1 siung bawang..."></textarea>
+        <label class="field-label" for="recipe-steps">Cara memasak</label>
+        <textarea id="recipe-steps" class="field textarea" rows="4" placeholder="Tuliskan langkah memasak..."></textarea>
+      </div>
+      <div id="link-fields" class="hidden">
+        <label class="field-label" for="item-url">Alamat website</label>
+        <input id="item-url" class="field" type="url" placeholder="https://...">
+      </div>
+      <div id="file-fields" class="hidden">
+        <label class="field-label" for="item-file">Pilih file</label>
+        <input id="item-file" class="field file-field" type="file">
+        <p id="file-note" class="muted tiny">File akan disalin ke penyimpanan aplikasi di perangkat ini.</p>
+        <p id="existing-file" class="muted small"></p>
+      </div>
+      <div class="form-actions"><button type="button" class="secondary-btn" data-close="item-dialog">Batal</button><button type="submit" class="primary-btn">Simpan</button></div>
+      <p id="form-error" class="error"></p>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog" class="app-dialog">
+    <div class="dialog-head"><div><p class="eyebrow" id="detail-category"></p><h2 id="detail-title"></h2></div><button type="button" class="close-btn" data-close="detail-dialog">×</button></div>
+    <div id="detail-body" class="detail-body"></div>
+    <div class="form-actions"><button id="detail-favorite" class="secondary-btn">☆ Favorit</button><button id="detail-edit" class="secondary-btn">Edit</button><button id="detail-delete" class="danger-btn">Hapus</button></div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="app-dialog">
+    <div class="dialog-head"><div><p class="eyebrow">PENGATURAN</p><h2>SECOND BRAIN</h2></div><button type="button" class="close-btn" data-close="settings-dialog">×</button></div>
+    <div class="settings-list">
+      <button id="backup-btn" class="setting-row"><span class="setting-icon">⇧</span><span><strong>Buat backup</strong><small>Ekspor semua data dan lampiran</small></span><b>›</b></button>
+      <button id="restore-btn" class="setting-row"><span class="setting-icon">⇩</span><span><strong>Restore backup</strong><small>Pulihkan dari file backup</small></span><b>›</b></button>
+      <button id="change-pin-btn" class="setting-row"><span class="setting-icon">⌑</span><span><strong>Ubah PIN</strong><small>Ganti PIN 6 digit perangkat ini</small></span><b>›</b></button>
+      <button id="storage-btn" class="setting-row"><span class="setting-icon">▤</span><span><strong>Penyimpanan</strong><small id="storage-info">Menghitung data lokal...</small></span><b>›</b></button>
+      <button id="trash-btn" class="setting-row"><span class="setting-icon">♲</span><span><strong>Sampah</strong><small>Item yang dihapus</small></span><b>›</b></button>
+      <button id="install-btn" class="setting-row hidden"><span class="setting-icon">＋</span><span><strong>Pasang aplikasi</strong><small>Tambahkan ke layar utama</small></span><b>›</b></button>
+      <div class="about-row"><strong>SECOND BRAIN PWA</strong><small>Versi 1.0 · Penyimpanan lokal perangkat</small></div>
+    </div>
+    <input id="restore-file" type="file" accept=".json,.sbbackup,application/json" class="hidden">
+  </dialog>
+
+  <dialog id="pin-change-dialog" class="app-dialog compact-dialog">
+    <form id="change-pin-form" method="dialog">
+      <div class="dialog-head"><h2>Ubah PIN</h2><button type="button" class="close-btn" data-close="pin-change-dialog">×</button></div>
+      <label class="field-label" for="old-pin">PIN saat ini</label><input id="old-pin" class="field" type="password" inputmode="numeric" maxlength="6" required>
+      <label class="field-label" for="new-pin">PIN baru (6 digit)</label><input id="new-pin" class="field" type="password" inputmode="numeric" maxlength="6" required>
+      <div class="form-actions"><button type="button" class="secondary-btn" data-close="pin-change-dialog">Batal</button><button type="submit" class="primary-btn">Simpan PIN</button></div>
+      <p id="change-pin-error" class="error"></p>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

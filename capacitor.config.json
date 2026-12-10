@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.bayurahadian.secondbrain",
+  "appName": "SECOND BRAIN",
+  "webDir": "second_brain_pwa",
+  "server": {
+    "androidScheme": "https"
+  }
+}
